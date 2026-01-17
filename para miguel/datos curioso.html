@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AM 🐱</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fffc65, #badac8);
+    }
+
+    .rain {
+      position: fixed;
+      top: -60px;
+      pointer-events: none;
+      animation: caer linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes caer {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    .card {
+      background: #a1f2cc;
+      padding: 35px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      max-width: 420px;
+      z-index: 2;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-top: 18px;
+      color: #333;
+    }
+
+    img, video {
+      width: 280px;
+      border-radius: 25px;
+      margin-bottom: 20px;
+    }
+
+    button, .btn-link {
+      margin-top: 20px;
+      padding: 12px 26px;
+      font-size: 16px;
+      border-radius: 20px;
+      border: none;
+      background: #ff7eb6;
+      color: white;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    button:hover, .btn-link:hover {
+      background: #ff4fa1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <script>
+    const colores = ["#ff6f91", "#845ec2", "#4d96ff", "#00c9a7", "#ffc75f"];
+    const simbolos = ["🐱", "🐟"];
+
+    for (let i = 0; i < 40; i++) {
+      const el = document.createElement("div");
+      el.className = "rain";
+      el.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (28 + Math.random() * 18) + "px";
+      el.style.color = colores[Math.floor(Math.random() * colores.length)];
+      el.style.animationDuration = (6 + Math.random() * 6) + "s";
+      el.style.animationDelay = Math.random() * 5 + "s";
+      document.body.appendChild(el);
+    }
+  </script>
+
+  <div class="card">
+    <h2>memes tal vez? 🐾</h2>
+
+    <div id="media"></div>
+    <p id="texto"></p>
+
+    <div id="proxyTest" style="display:none; margin-top:15px;">
+      <p><strong>HTTP 407:</strong> acceso denegado.<br>
+      El gato-proxy necesita pruebas 😼</p>
+
+      <input
+        type="text"
+        id="prueba"
+        placeholder="¿cuánto es 5 x 5?"
+        style="padding:10px; width:80%; border-radius:15px; border:1px solid #ccc; text-align:center;"
+      >
+
+      <br>
+      <button onclick="verificar()">Verificar identidad</button>
+      <p id="resultado" style="margin-top:12px;"></p>
+    </div>
+
+    <button id="btnSiguiente" onclick="siguiente()">Siguiente ➜</button>
+
+    <div id="final" style="display:none;">
+      <a href="flores.html" target="_blank" class="btn-link">
+        🐾 algo para ti
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const tarjetas = [
+      { img: "tetera.jpeg", texto: "El código HTTP 418 indica que el servidor no hace café porque es una tetera no café, solo tetera. Cafetera híbrida agotada. Gato incluido sin costo extra. 😺☕" },
+      { img: "gatoexperimento.jpeg", texto: "HTTP 303: el recurso no está aquí… ni allá. Obsérvalo y lo sabrás. Dato la imagen da como referencia el experimento llamado gato de Schrödinger🐱⚛️" },
+      { img: "gatoproxi.jpeg", texto: "CUANTO ES 5×5 😼", proxy: true },
+      { img: "yo.jpeg", texto: "Si mejora mi estabilidad económica… próximamente yo 💸" },
+      { img: "gatoprogramador.mp4", texto: "En programación, como con gatos, forzar las cosas no funciona 😼" }
+    ];
+
+    let indice = 0;
+
+    function cargarTarjeta() {
+      const tarjeta = tarjetas[indice];
+      const media = document.getElementById("media");
+      const texto = document.getElementById("texto");
+      const proxy = document.getElementById("proxyTest");
+      const btn = document.getElementById("btnSiguiente");
+
+      media.innerHTML = "";
+
+      if (tarjeta.img.endsWith(".mp4")) {
+        media.innerHTML = `
+          <video autoplay loop muted playsinline>
+            <source src="${tarjeta.img}" type="video/mp4">
+          </video>
+        `;
+      } else {
+        media.innerHTML = `<img src="${tarjeta.img}" alt="gatito">`;
+      }
+
+      texto.textContent = tarjeta.texto;
+
+      if (tarjeta.proxy) {
+        proxy.style.display = "block";
+        btn.style.display = "none";
+      } else {
+        proxy.style.display = "none";
+        btn.style.display = "inline-block";
+      }
+    }
+
+    function siguiente() {
+      indice++;
+
+      if (indice < tarjetas.length) {
+        cargarTarjeta();
+      } else {
+        document.getElementById("media").innerHTML = "";
+        document.getElementById("texto").textContent =
+          "Fin 🐱 gracias por llegar hasta aquí";
+        document.getElementById("btnSiguiente").style.display = "none";
+        document.getElementById("proxyTest").style.display = "none";
+        document.getElementById("final").style.display = "block";
+      }
+    }
+
+    function verificar() {
+      const valor = document.getElementById("prueba").value.trim();
+      const resultado = document.getElementById("resultado");
+      const btn = document.getElementById("btnSiguiente");
+
+      if (valor === "25") {
+        resultado.textContent = "✅ Acceso concedido. Humano confirmado 😼";
+        btn.style.display = "inline-block";
+      } else {
+        resultado.textContent = "❌ Acceso denegado. Sospechoso… ¿eres un gato o bot? 🐱";
+      }
+    }
+
+    cargarTarjeta();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Puzzle Gatuno 🐱</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e8, #d7f5ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .juego {
+    background: #fff;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 10px;
+    color: #ff5fa2;
+  }
+
+  .tablero {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-gap: 6px;
+    margin: 15px auto;
+  }
+
+  .pieza {
+    width: 100px;
+    height: 100px;
+    background-image: url("gatorompe.JPEG"); /* TU IMAGEN */
+    background-size: 300px 300px;
+    border-radius: 12px;
+    cursor: grab;
+  }
+
+  .pieza:active {
+    cursor: grabbing;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px 22px;
+    border-radius: 20px;
+    border: none;
+    background: #ff9acb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #ff78b5;
+  }
+
+  .mensaje {
+    margin-top: 12px;
+    color: #4caf50;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="juego">
+  <h2>🧩 Puzzle Gatuno</h2>
+  <p>
+    Arma el rompecabezas.
+    Sin estrés. Sin prisa.
+    salio rancio pero la intencion cuenta😼
+  </p>
+
+  <div class="tablero" id="tablero"></div>
+
+  <button onclick="mezclar()">Mezclar 😼</button>
+  <div class="mensaje" id="mensaje"></div>
+</div>
+
+<script>
+  const tablero = document.getElementById("tablero");
+  const mensaje = document.getElementById("mensaje");
+  let piezas = [];
+
+  function crearPuzzle() {
+    tablero.innerHTML = "";
+    piezas = [];
+
+    for (let i = 0; i < 9; i++) {
+      const pieza = document.createElement("div");
+      pieza.className = "pieza";
+      pieza.draggable = true;
+      pieza.dataset.pos = i;
+
+      const x = (i % 3) * 100;
+      const y = Math.floor(i / 3) * 100;
+      pieza.style.backgroundPosition = `-${x}px -${y}px`;
+
+      pieza.addEventListener("dragstart", dragStart);
+      pieza.addEventListener("dragover", e => e.preventDefault());
+      pieza.addEventListener("drop", drop);
+
+      piezas.push(pieza);
+    }
+
+    mezclar();
+  }
+
+  function mezclar() {
+    mensaje.textContent = "";
+    piezas.sort(() => Math.random() - 0.5);
+    tablero.innerHTML = "";
+    piezas.forEach(p => tablero.appendChild(p));
+  }
+
+  let piezaArrastrada = null;
+
+  function dragStart(e) {
+    piezaArrastrada = e.target;
+  }
+
+  function drop(e) {
+    const destino = e.target;
+    if (destino === piezaArrastrada) return;
+
+    const a = piezas.indexOf(piezaArrastrada);
+    const b = piezas.indexOf(destino);
+
+    [piezas[a], piezas[b]] = [piezas[b], piezas[a]];
+
+    tablero.innerHTML = "";
+    piezas.forEach(p => tablero.appendChild(p));
+
+    comprobar();
+  }
+
+  function comprobar() {
+    const correcto = piezas.every((p, i) => p.dataset.pos == i);
+
+    if (correcto) {
+      mensaje.textContent = "🎉PPUUURRRFEEECTOO";
+
+      setTimeout(() => {
+        window.location.href = "datos curioso.html";
+      }, 2000);
+    }
+  }
+
+  crearPuzzle();
+</script>
+
+</body>
+</html>
